@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Catálogos SAT - Despacho Contable</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1e40af;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 1.5rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 1.75rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header-card h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .header-card p {
+      margin: 0.35rem 0 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .meta-badge {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 1.5rem;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #fff;
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .search-wrapper {
+      position: relative;
+    }
+    .btn-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      color: #475569;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-weight: bold;
+      display: none;
+    }
+    .btn-clear:hover { background: #cbd5e1; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    th {
+      background-color: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #f8fafc; }
+    .clave-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .btn-copy {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-copy:hover {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .btn-copy.copied {
+      background-color: #059669;
+      color: white;
+      border-color: #059669;
+    }
+    /* Banner de respaldo cuando se abre localmente sin servidor */
+    .fallback-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .fallback-box h3 {
+      margin: 0 0 0.4rem;
+      color: #92400e;
+      font-size: 1.05rem;
+    }
+    .fallback-box p {
+      margin: 0 0 0.8rem;
+      color: #78350f;
+      font-size: 0.9rem;
+    }
+    .btn-upload-fallback {
+      background: #d97706;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-upload-fallback:hover { background: #b45309; }
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div>
+      <h1>Consulta de Catálogos Fiscales SAT (CFDI 4.0)</h1>
+      <p>Herramienta de consulta rápida de claves oficiales para facturación y contabilidad</p>
+    </div>
+    <div class="meta-badge" id="badgeEstado">Cargando base de datos...</div>
+  </div>
+
+  <!-- Aviso automático solo si el navegador bloquea fetch() local por abrir con doble clic (file://) -->
+  <div class="fallback-box" id="panelRespaldo">
+    <h3>Modo Local Detectado (Sin Servidor Web)</h3>
+    <p>Tu navegador bloqueó la carga automática de <code>catalogos_sat_completo.json</code> porque abriste este archivo directamente desde tu carpeta (<code>file://</code>). Cuando lo subas a tu hosting o intranet cargará solo; para probarlo ahora mismo en tu PC, selecciónalo aquí:</p>
+    <button class="btn-upload-fallback" onclick="document.getElementById('inputJsonManual').click()">Cargar catalogos_sat_completo.json</button>
+    <input type="file" id="inputJsonManual" accept=".json" style="display:none;" />
+  </div>
+
+  <div class="card">
+    <div class="controls-grid">
+      <div>
+        <label for="selectorCatalogo">1. Selecciona el Catálogo / Tema</label>
+        <select id="selectorCatalogo" onchange="cambiarCatalogo()">
+          <option value="">-- Esperando datos --</option>
+        </select>
+      </div>
+      <div>
+        <label for="inputBusqueda">2. Buscar por Clave o Descripción</label>
+        <div class="search-wrapper">
+          <input type="text" id="inputBusqueda" placeholder="Escribe clave o palabra clave (ej. G03, RESICO, transferencia, tornillo)..." oninput="ejecutarBusqueda()" disabled />
+          <button class="btn-clear" id="btnLimpiar" onclick="limpiarBusqueda()" title="Limpiar búsqueda">×</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <span id="textoResultados">Iniciando...</span>
+      <span id="textoOrigen"></span>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 160px;">Clave SAT</th>
+            <th>Descripción Oficial</th>
+            <th style="width: 110px; text-align: center;">Copiar</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <tr>
+            <td colspan="3" class="empty-state">Cargando catálogos oficiales...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let baseCatalogos = {};
+  let listaActual = [];
+
+  // Nombres amigables en español para los catálogos más usados del SAT
+  const nombresAmigables = {
+    "c_UsoCFDI": "Uso de CFDI (c_UsoCFDI)",
+    "c_RegimenFiscal": "Régimen Fiscal (c_RegimenFiscal)",
+    "c_FormaPago": "Forma de Pago (c_FormaPago)",
+    "c_MetodoPago": "Método de Pago (c_MetodoPago)",
+    "c_ClaveProdServ": "Productos y Servicios (c_ClaveProdServ)",
+    "c_ClaveUnidad": "Unidades de Medida (c_ClaveUnidad)",
+    "c_TipoDeComprobante": "Tipo de Comprobante (c_TipoDeComprobante)",
+    "c_TipoRelacion": "Tipo de Relación CFDI (c_TipoRelacion)",
+    "c_ObjetoImp": "Objeto de Impuesto (c_ObjetoImp)",
+    "c_Impuesto": "Impuestos (c_Impuesto)",
+    "c_TipoFactor": "Tipo de Factor (c_TipoFactor)",
+    "c_TasaOCuota": "Tasa o Cuota (c_TasaOCuota)",
+    "c_Moneda": "Monedas (c_Moneda)",
+    "c_Exportacion": "Exportación (c_Exportacion)",
+    "c_Periodicidad": "Periodicidad Factura Global (c_Periodicidad)",
+    "c_Meses": "Meses (c_Meses)",
+    "c_Pais": "Países (c_Pais)",
+    "c_Estado": "Estados (c_Estado)",
+    "c_Municipio": "Municipios (c_Municipio)",
+    "c_Localidad": "Localidades (c_Localidad)",
+    "c_Colonia": "Colonias (c_Colonia)",
+    "C_Colonia_1": "Colonias (c_Colonia) — Parte 1",
+    "C_Colonia_2": "Colonias (c_Colonia) — Parte 2",
+    "C_Colonia_3": "Colonias (c_Colonia) — Parte 3",
+    "c_CodigoPostal": "Códigos Postales (c_CodigoPostal)",
+    "c_CodigoPostal_Parte_1": "Códigos Postales (c_CodigoPostal) — Parte 1",
+    "c_CodigoPostal_Parte_2": "Códigos Postales (c_CodigoPostal) — Parte 2",
+    "c_Aduana": "Aduanas (c_Aduana)",
+    "c_PatenteAduanal": "Patente Aduanal (c_PatenteAduanal)",
+    "c_NumPedimentoAduana": "Número de Pedimento Aduana (c_NumPedimentoAduana)"
+  };
+
+  // Orden prioritario para que los más usados por contadores aparezcan arriba
+  const ordenPrioritario = [
+    "c_UsoCFDI", "c_RegimenFiscal", "c_FormaPago", "c_MetodoPago",
+    "c_ClaveProdServ", "c_ClaveUnidad", "c_TipoDeComprobante",
+    "c_TipoRelacion", "c_ObjetoImp", "c_Impuesto", "c_TipoFactor", "c_TasaOCuota", "c_Moneda"
+  ];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    cargarJsonAutomatico();
+  });
+
+  async function cargarJsonAutomatico() {
+    try {
+      const respuesta = await fetch('./catalogos_sat_completo.json');
+      if (!respuesta.ok) throw new Error('No se encontró el archivo JSON en el servidor.');
+      const data = await respuesta.json();
+      inicializarSistema(data);
+    } catch (error) {
+      // Si falla por abrirse localmente con file://, mostramos el selector de respaldo
+      document.getElementById('badgeEstado').textContent = 'Modo Local';
+      document.getElementById('panelRespaldo').style.display = 'block';
+      document.getElementById('cuerpoTabla').innerHTML = `
+        <tr><td colspan="3" class="empty-state">Selecciona el archivo <strong>catalogos_sat_completo.json</strong> en el recuadro amarillo superior para comenzar.</td></tr>
+      `;
+    }
+  }
+
+  document.getElementById('inputJsonManual').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        document.getElementById('panelRespaldo').style.display = 'none';
+        inicializarSistema(data);
+      } catch (err) {
+        alert('El archivo seleccionado no es un JSON válido.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function inicializarSistema(data) {
+    // Soporta tanto la estructura V2 (data.catalogos) como un diccionario directo
+    baseCatalogos = data.catalogos ? data.catalogos : data;
+    const claves = Object.keys(baseCatalogos);
+
+    if (claves.length === 0) {
+      document.getElementById('badgeEstado').textContent = 'JSON Vacío';
+      return;
+    }
+
+    // Ordenar poniendo primero los catálogos prioritarios
+    claves.sort((a, b) => {
+      const idxA = ordenPrioritario.indexOf(a);
+      const idxB = ordenPrioritario.indexOf(b);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
+    const selector = document.getElementById('selectorCatalogo');
+    selector.innerHTML = '';
+
+    claves.forEach(clave => {
+      const item = baseCatalogos[clave];
+      const total = Array.isArray(item) ? item.length : (item.datos ? item.datos.length : 0);
+      const etiqueta = nombresAmigables[clave] || clave;
+      const option = document.createElement('option');
+      option.value = clave;
+      option.textContent = `${etiqueta} [${total.toLocaleString()}]`;
+      selector.appendChild(option);
+    });
+
+    document.getElementById('inputBusqueda').disabled = false;
+    document.getElementById('badgeEstado').textContent = `${claves.length} Catálogos Activos`;
+    
+    cambiarCatalogo();
+  }
+
+  function cambiarCatalogo() {
+    const claveSeleccionada = document.getElementById('selectorCatalogo').value;
+    if (!claveSeleccionada || !baseCatalogos[claveSeleccionada]) return;
+
+    const nodo = baseCatalogos[claveSeleccionada];
+    listaActual = Array.isArray(nodo) ? nodo : (nodo.datos || []);
+    
+    const origen = nodo.origen ? `Origen: ${nodo.origen}` : '';
+    document.getElementById('textoOrigen').textContent = origen;
+
+    ejecutarBusqueda();
+  }
+
+  function normalizarTexto(str) {
+    return String(str)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function ejecutarBusqueda() {
+    const input = document.getElementById('inputBusqueda');
+    const queryRaw = input.value.trim();
+    const btnLimpiar = document.getElementById('btnLimpiar');
+    btnLimpiar.style.display = queryRaw.length > 0 ? 'block' : 'none';
+
+    const query = normalizarTexto(queryRaw);
+    let filtrados = listaActual;
+
+    if (query !== '') {
+      // Permite buscar múltiples palabras (ej. "servicio contabilidad")
+      const terminos = query.split(/\s+/);
+      filtrados = listaActual.filter(item => {
+        const claveNorm = normalizarTexto(item.clave);
+        const descNorm = normalizarTexto(item.desc);
+        const combinado = claveNorm + ' ' + descNorm;
+        return terminos.every(t => combinado.includes(t));
+      });
+    }
+
+    const limite = 150;
+    const visibles = filtrados.slice(0, limite);
+
+    document.getElementById('textoResultados').textContent = 
+      `Mostrando ${visibles.length.toLocaleString()} de ${filtrados.length.toLocaleString()} registros encontrados.`;
+
+    const tbody = document.getElementById('cuerpoTabla');
+
+    if (visibles.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" class="empty-state">No se encontraron coincidencias para "<strong>${escapeHtml(queryRaw)}</strong>".</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = visibles.map(item => `
+      <tr>
+        <td><span class="clave-pill">${escapeHtml(item.clave)}</span></td>
+        <td>${escapeHtml(item.desc)}</td>
+        <td style="text-align: center;">
+          <button class="btn-copy" onclick="copiarClave(this, '${escapeAttr(item.clave)}')">Copiar</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function limpiarBusqueda() {
+    const input = document.getElementById('inputBusqueda');
+    input.value = '';
+    input.focus();
+    ejecutarBusqueda();
+  }
+
+  function copiarClave(boton, clave) {
+    navigator.clipboard.writeText(clave).then(() => {
+      const textoOriginal = boton.textContent;
+      boton.textContent = '¡Copiado!';
+      boton.classList.add('copied');
+      setTimeout(() => {
+        boton.textContent = textoOriginal;
+        boton.classList.remove('copied');
+      }, 1200);
+    });
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function escapeAttr(text) {
+    return String(text).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+</script>
+
+<div class="container" style="text-align: center; padding: 0 0 1rem; color: var(--text-muted); font-size: 0.88rem;">
+  <p>¿Lo quieres para tu despacho, con tu marca, en tu dominio o en tu red local? TechNexus lo personaliza y lo mantiene actualizado. <a href="https://wa.me/527225468979" target="_blank" rel="noopener">WhatsApp 722 546 8979</a>.</p>
+  <p>Fuente: catálogos oficiales del SAT (Anexo 20, CFDI 4.0) · catCFDI v4 del 4-dic-2026 · © TechNexus — Celedonio Hernández Sánchez — 722 546 8979 · <a href="https://www.facebook.com/technexusmx" target="_blank" rel="noopener">@technexusmx</a> — Desarrollo: TechNexus</p>
+</div>
+
+</body>
+</html>
