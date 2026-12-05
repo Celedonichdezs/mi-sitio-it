@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Catálogo de Paletas de Colores Web por Giro</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-header p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .ui-preview {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      transition: background 0.3s;
+    }
+
+    .mock-box {
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .mock-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .mock-content h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .mock-content p {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .mock-btn {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+    }
+
+    .color-list {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .color-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .color-info {
+      flex-grow: 1;
+    }
+
+    .color-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .color-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .codes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .copy-btn {
+      font-size: 0.75rem;
+      font-family: monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #1e293b;
+      transition: background 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Catálogo de Paletas Web por Giro</h1>
+    <p>Regla 60-30-10 aplicada a negocios. Haz clic sobre cualquier código HEX, RGB o CMYK para copiarlo al portapapeles.</p>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-category="Todos">Todos</button>
+    <button class="filter-btn" data-category="Salud y Ecología">Salud y Ecología</button>
+    <button class="filter-btn" data-category="Automotriz e Industrial">Automotriz e Industrial</button>
+    <button class="filter-btn" data-category="Alimentos y Bebidas">Alimentos y Bebidas</button>
+    <button class="filter-btn" data-category="Comercio y Estilo">Comercio y Estilo</button>
+    <button class="filter-btn" data-category="Deporte y Recreación">Deporte y Recreación</button>
+  </div>
+
+  <div class="grid" id="catalog"></div>
+
+  <footer>
+    <p>Nota técnica: Los valores HEX y RGB son exactos para pantallas web. Los valores CMYK son aproximaciones de referencia para impresión.</p>
+    <p style="margin-top: 0.75rem;">© TechNexus — Celedonio Hernández Sánchez — 722 546 8979 · <a href="https://www.facebook.com/technexusmx" target="_blank" rel="noopener">@technexusmx</a> — Desarrollo: TechNexus</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Código copiado</div>
+
+<script>
+  const palettes = [
+    {
+      name: "Clínicas y Hospitales",
+      category: "Salud y Ecología",
+      concept: "Confianza, limpieza y precisión médica.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco clínico", hex: "#F8FAFC", rgb: "248, 250, 252", cmyk: "2, 1, 0, 1" },
+        { role: "Secundario (30%)", name: "Azul médico", hex: "#0284C7", rgb: "2, 132, 199", cmyk: "99, 34, 0, 22" },
+        { role: "Acento (10%)", name: "Verde menta", hex: "#10B981", rgb: "16, 185, 129", cmyk: "91, 0, 30, 27" }
+      ]
+    },
+    {
+      name: "Sanatorios y Bienestar",
+      category: "Salud y Ecología",
+      concept: "Calma, descanso y trato humano.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Arena suave", hex: "#FAF8F5", rgb: "250, 248, 245", cmyk: "0, 1, 2, 2" },
+        { role: "Secundario (30%)", name: "Verde salvia", hex: "#4D7C6F", rgb: "77, 124, 111", cmyk: "38, 0, 10, 51" },
+        { role: "Acento (10%)", name: "Terracota claro", hex: "#D97757", rgb: "217, 119, 87", cmyk: "0, 45, 60, 15" }
+      ]
+    },
+    {
+      name: "Recicladoras",
+      category: "Salud y Ecología",
+      concept: "Sostenibilidad, medio ambiente y limpieza.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco hueso", hex: "#F4F7F5", rgb: "244, 247, 245", cmyk: "1, 0, 1, 3" },
+        { role: "Secundario (30%)", name: "Verde bosque", hex: "#15803D", rgb: "21, 128, 61", cmyk: "84, 0, 52, 50" },
+        { role: "Acento (10%)", name: "Azul cielo", hex: "#0EA5E9", rgb: "14, 165, 233", cmyk: "94, 29, 0, 9" }
+      ]
+    },
+    {
+      name: "Taller Mecánico",
+      category: "Automotriz e Industrial",
+      concept: "Fuerza, reparación y servicio técnico.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Gris acero", hex: "#E2E8F0", rgb: "226, 232, 240", cmyk: "6, 3, 0, 6" },
+        { role: "Secundario (30%)", name: "Negro carbón", hex: "#1E293B", rgb: "30, 41, 59", cmyk: "49, 31, 0, 77" },
+        { role: "Acento (10%)", name: "Naranja taller", hex: "#EA580C", rgb: "234, 88, 12", cmyk: "0, 62, 95, 8" }
+      ]
+    },
+    {
+      name: "Armadora Automotriz",
+      category: "Automotriz e Industrial",
+      concept: "Ingeniería, tecnología y ensamblaje.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco titanio", hex: "#F8FAFC", rgb: "248, 250, 252", cmyk: "2, 1, 0, 1" },
+        { role: "Secundario (30%)", name: "Azul metálico", hex: "#0F172A", rgb: "15, 23, 42", cmyk: "64, 45, 0, 84" },
+        { role: "Acento (10%)", name: "Cian eléctrico", hex: "#06B6D4", rgb: "6, 182, 212", cmyk: "97, 14, 0, 17" }
+      ]
+    },
+    {
+      name: "Refaccionaria",
+      category: "Automotriz e Industrial",
+      concept: "Rapidez, piezas de repuesto y dinamismo.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Gris claro", hex: "#F1F5F9", rgb: "241, 245, 249", cmyk: "3, 2, 0, 2" },
+        { role: "Secundario (30%)", name: "Rojo motor", hex: "#DC2626", rgb: "220, 38, 38", cmyk: "0, 83, 83, 14" },
+        { role: "Acento (10%)", name: "Amarillo alerta", hex: "#FACC15", rgb: "250, 204, 21", cmyk: "0, 18, 92, 2" }
+      ]
+    },
+    {
+      name: "Grúas",
+      category: "Automotriz e Industrial",
+      concept: "Rescate vial, respuesta inmediata y confianza en carretera.",
+      darkBg: true,
+      colors: [
+        { role: "Primario (60%)", name: "Negro asfalto", hex: "#111827", rgb: "17, 24, 39", cmyk: "56, 38, 0, 85" },
+        { role: "Secundario (30%)", name: "Gris acero", hex: "#374151", rgb: "55, 65, 81", cmyk: "32, 20, 0, 68" },
+        { role: "Acento (10%)", name: "Ámbar rescate", hex: "#F59E0B", rgb: "245, 158, 11", cmyk: "0, 36, 96, 4" }
+      ]
+    },
+    {
+      name: "Ferretería",
+      category: "Automotriz e Industrial",
+      concept: "Resistencia, herramientas y construcción.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco humo", hex: "#F4F4F5", rgb: "244, 244, 245", cmyk: "0, 0, 0, 4" },
+        { role: "Secundario (30%)", name: "Azul industrial", hex: "#1D4ED8", rgb: "29, 78, 216", cmyk: "87, 64, 0, 15" },
+        { role: "Acento (10%)", name: "Amarillo seguridad", hex: "#F59E0B", rgb: "245, 158, 11", cmyk: "0, 36, 96, 4" }
+      ]
+    },
+    {
+      name: "Carrocerías",
+      category: "Automotriz e Industrial",
+      concept: "Estructura, soldadura y trabajo pesado.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco taller", hex: "#F1F5F9", rgb: "241, 245, 249", cmyk: "3, 2, 0, 2" },
+        { role: "Secundario (30%)", name: "Azul soldadura", hex: "#1E40AF", rgb: "30, 64, 175", cmyk: "83, 63, 0, 31" },
+        { role: "Acento (10%)", name: "Naranja chispa", hex: "#EA580C", rgb: "234, 88, 12", cmyk: "0, 62, 95, 8" }
+      ]
+    },
+    {
+      name: "Carnicería",
+      category: "Alimentos y Bebidas",
+      concept: "Cortes frescos, tradición y calidad.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Crema cálido", hex: "#FAF7F2", rgb: "250, 247, 242", cmyk: "0, 1, 3, 2" },
+        { role: "Secundario (30%)", name: "Rojo borgoña", hex: "#991B1B", rgb: "153, 27, 27", cmyk: "0, 82, 82, 40" },
+        { role: "Acento (10%)", name: "Dorado ocre", hex: "#D97706", rgb: "217, 119, 6", cmyk: "0, 45, 97, 15" }
+      ]
+    },
+    {
+      name: "Pescadería",
+      category: "Alimentos y Bebidas",
+      concept: "Frescura del mar, hielo y pureza.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco marfil", hex: "#F0F9FF", rgb: "240, 249, 255", cmyk: "6, 2, 0, 0" },
+        { role: "Secundario (30%)", name: "Azul marino", hex: "#1E3A8A", rgb: "30, 58, 138", cmyk: "78, 58, 0, 46" },
+        { role: "Acento (10%)", name: "Coral fresco", hex: "#F43F5E", rgb: "244, 63, 94", cmyk: "0, 74, 61, 4" }
+      ]
+    },
+    {
+      name: "Venta de Café",
+      category: "Alimentos y Bebidas",
+      concept: "Aroma artesanal, calidez y origen natural.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Beige crema", hex: "#F5EFE6", rgb: "245, 239, 230", cmyk: "0, 2, 6, 4" },
+        { role: "Secundario (30%)", name: "Marrón espresso", hex: "#4A2C2A", rgb: "74, 44, 42", cmyk: "0, 41, 43, 71" },
+        { role: "Acento (10%)", name: "Verde hoja", hex: "#4D7C0F", rgb: "77, 124, 15", cmyk: "38, 0, 88, 51" }
+      ]
+    },
+    {
+      name: "Panadería",
+      category: "Alimentos y Bebidas",
+      concept: "Horno artesanal, calidez y tradición.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Crema harina", hex: "#FAF7F2", rgb: "250, 247, 242", cmyk: "0, 1, 3, 2" },
+        { role: "Secundario (30%)", name: "Marrón horno", hex: "#78350F", rgb: "120, 53, 15", cmyk: "0, 56, 88, 53" },
+        { role: "Acento (10%)", name: "Dorado costra", hex: "#D97706", rgb: "217, 119, 6", cmyk: "0, 45, 97, 15" }
+      ]
+    },
+    {
+      name: "Oficina / Corporativo",
+      category: "Comercio y Estilo",
+      concept: "Seriedad, orden y profesionalismo.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Gris pálido", hex: "#F1F5F9", rgb: "241, 245, 249", cmyk: "3, 2, 0, 2" },
+        { role: "Secundario (30%)", name: "Azul pizarra", hex: "#334155", rgb: "51, 65, 85", cmyk: "40, 24, 0, 67" },
+        { role: "Acento (10%)", name: "Azul cobalto", hex: "#2563EB", rgb: "37, 99, 235", cmyk: "84, 58, 0, 8" }
+      ]
+    },
+    {
+      name: "Tienda de Bicicletas",
+      category: "Comercio y Estilo",
+      concept: "Deporte, ruta y movimiento al aire libre.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Gris claro", hex: "#F3F4F6", rgb: "243, 244, 246", cmyk: "1, 1, 0, 4" },
+        { role: "Secundario (30%)", name: "Negro mate", hex: "#111827", rgb: "17, 24, 39", cmyk: "56, 38, 0, 85" },
+        { role: "Acento (10%)", name: "Verde lima", hex: "#84CC16", rgb: "132, 204, 22", cmyk: "35, 0, 89, 20" }
+      ]
+    },
+    {
+      name: "Zapaterías",
+      category: "Comercio y Estilo",
+      concept: "Elegancia, moda y protagonismo del producto.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco puro", hex: "#FFFFFF", rgb: "255, 255, 255", cmyk: "0, 0, 0, 0" },
+        { role: "Secundario (30%)", name: "Café topo", hex: "#78716C", rgb: "120, 113, 108", cmyk: "0, 6, 10, 53" },
+        { role: "Acento (10%)", name: "Bronce", hex: "#B45309", rgb: "180, 83, 9", cmyk: "0, 54, 95, 29" }
+      ]
+    },
+    {
+      name: "Gimnasio",
+      category: "Comercio y Estilo",
+      concept: "Alto rendimiento, energía y fuerza (Dark Mode).",
+      darkBg: true,
+      colors: [
+        { role: "Primario (60%)", name: "Gris carbón", hex: "#18181B", rgb: "24, 24, 27", cmyk: "11, 11, 0, 89" },
+        { role: "Secundario (30%)", name: "Negro profundo", hex: "#09090B", rgb: "9, 9, 11", cmyk: "18, 18, 0, 96" },
+        { role: "Acento (10%)", name: "Amarillo energía", hex: "#EAB308", rgb: "234, 179, 8", cmyk: "0, 24, 97, 8" }
+      ]
+    },
+    {
+      name: "Canchas Deportivas",
+      category: "Deporte y Recreación",
+      concept: "Deporte, césped y juego en equipo.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco cancha", hex: "#F8FAFC", rgb: "248, 250, 252", cmyk: "2, 1, 0, 1" },
+        { role: "Secundario (30%)", name: "Verde pasto", hex: "#15803D", rgb: "21, 128, 61", cmyk: "84, 0, 52, 50" },
+        { role: "Acento (10%)", name: "Amarillo balón", hex: "#FACC15", rgb: "250, 204, 21", cmyk: "0, 18, 92, 2" }
+      ]
+    },
+    {
+      name: "Mármoles y Acabados",
+      category: "Comercio y Estilo",
+      concept: "Lujo, arquitectura y solidez estética.",
+      darkBg: false,
+      colors: [
+        { role: "Primario (60%)", name: "Blanco alabastro", hex: "#FAFAFA", rgb: "250, 250, 250", cmyk: "0, 0, 0, 2" },
+        { role: "Secundario (30%)", name: "Gris piedra", hex: "#52525B", rgb: "82, 82, 91", cmyk: "10, 10, 0, 64" },
+        { role: "Acento (10%)", name: "Dorado champagne", hex: "#CA8A04", rgb: "202, 138, 4", cmyk: "0, 32, 98, 21" }
+      ]
+    }
+  ];
+
+  const catalogEl = document.getElementById("catalog");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(text) {
+    toastEl.textContent = `Copiado: ${text}`;
+    toastEl.classList.add("show");
+    setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function copyCode(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(text);
+    });
+  }
+
+  function getContrastText(hex) {
+    const r = parseInt(hex.substr(1, 2), 16);
+    const g = parseInt(hex.substr(3, 2), 16);
+    const b = parseInt(hex.substr(5, 2), 16);
+    const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    return (yiq >= 140) ? "#0f172a" : "#ffffff";
+  }
+
+  function renderCatalog(filterCategory = "Todos") {
+    catalogEl.innerHTML = "";
+    const filtered = filterCategory === "Todos" 
+      ? palettes 
+      : palettes.filter(p => p.category === filterCategory);
+
+    filtered.forEach(item => {
+      const [primary, secondary, accent] = item.colors;
+      const textPrimary = getContrastText(primary.hex);
+      const textSecondary = getContrastText(secondary.hex);
+      const textAccent = getContrastText(accent.hex);
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <div class="card-header">
+          <span class="badge">${item.category}</span>
+          <h2>${item.name}</h2>
+          <p>${item.concept}</p>
+        </div>
+        <div class="ui-preview">
+          <div class="mock-box" style="background: ${primary.hex}; color: ${textPrimary};">
+            <div class="mock-nav" style="background: ${secondary.hex}; color: ${textSecondary};">
+              <span>${item.name}</span>
+              <span>Menú ☰</span>
+            </div>
+            <div class="mock-content">
+              <h4>Ejemplo de encabezado</h4>
+              <p>Así luce la combinación 60-30-10 en una interfaz real.</p>
+              <span class="mock-btn" style="background: ${accent.hex}; color: ${textAccent};">Botón de acción</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-list">
+          ${item.colors.map(c => `
+            <div class="color-item">
+              <div class="swatch" style="background-color: ${c.hex};"></div>
+              <div class="color-info">
+                <div class="color-title">
+                  <span>${c.name}</span>
+                  <span class="color-role">${c.role}</span>
+                </div>
+                <div class="codes">
+                  <button class="copy-btn" onclick="copyCode('${c.hex}')">HEX: ${c.hex}</button>
+                  <button class="copy-btn" onclick="copyCode('rgb(${c.rgb})')">RGB: ${c.rgb}</button>
+                  <button class="copy-btn" onclick="copyCode('cmyk(${c.cmyk})')">CMYK: ${c.cmyk}</button>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      catalogEl.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderCatalog(e.target.dataset.category);
+    });
+  });
+
+  renderCatalog();
+</script>
+
+</body>
+</html>
