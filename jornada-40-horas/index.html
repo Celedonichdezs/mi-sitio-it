@@ -103,28 +103,7 @@
   .warn{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:10px;padding:16px 18px}
   .warn.red{border-top-color:var(--red)}
 
-  .pkg{border-radius:var(--radius);padding:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .pkg.featured{border:2px solid var(--teal)}
-  .pkg .price{font-family:"IBM Plex Mono",monospace;font-size:2rem;font-weight:600;color:var(--navy);line-height:1.1;margin:8px 0 2px}
-  .pkg .per{color:var(--muted);font-size:.9rem}
-  .pkg ul{margin:12px 0 0;padding-left:18px;font-size:.93rem}
-  .pkg ul li{margin-bottom:5px}
 
-  /* Calculator */
-  .calc{background:var(--navy);border-radius:var(--radius);padding:24px;color:#eef4f8;margin-top:16px}
-  @media (prefers-color-scheme: dark){ .calc{background:#10293f;border:1px solid var(--line)} }
-  .calc h3{color:#fff;font-size:1.2rem}
-  .calc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
-  .calc label{font-size:.86rem;font-weight:600;display:block;margin-bottom:6px;color:#cfe0ec}
-  .calc select,.calc input[type="number"]{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #4a6a86;background:#fff;color:#13222e;font-size:1rem}
-  .calc .checkline{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:.95rem}
-  .calc .checkline label{margin:0;padding:6px 0}
-  .calc .checkline input{width:22px;height:22px;accent-color:#3ec2bd}
-  .calc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
-  .calc-out .cell{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:14px 16px}
-  .calc-out .v{font-family:"IBM Plex Mono",monospace;font-size:1.45rem;font-weight:600}
-  .calc-out .k{font-size:.82rem;color:#cfe0ec;margin-top:3px}
-  .calc .note{font-size:.85rem;color:#b9cfdd;margin-top:12px}
 
   /* Semana plan */
   .weeks{display:grid;gap:0}
@@ -168,14 +147,13 @@
         <div class="lbl">días para el 1 de enero de 2027:<br>jornada de <strong>46 horas</strong> y entrada en vigor de las disposiciones STPS; el registro se implementa según tamaño</div>
       </div>
       <div class="alert-strip">
-        <strong>¿Huella, rostro o app? Depende de tu negocio.</strong> No hay un equipo único para todos: influyen cuántos empleados tienes, si usan guantes, si hay rotación, si trabajan en campo o en más de una sucursal. Por eso la recomendación exacta — qué tipo de registro te conviene y por qué — se define en el <strong>diagnóstico</strong>, ya con tu caso concreto sobre la mesa.
+        <strong>¿Huella, rostro o app? Depende de tu negocio.</strong> No hay un equipo único para todos: influyen cuántos empleados tienes, si usan guantes, si hay rotación, si trabajan en campo o en más de una sucursal. Si el registro te corresponde en tu plazo o decides adoptarlo voluntariamente, la opción adecuada se define con tu caso concreto, no con una receta general.
       </div>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="big">46 h</div><div class="cap">Jornada máxima desde el 1-ene-2027. Para quien hoy trabaja 48 h, la hora 47 ya es hora extra.</div></div>
       <div class="stat"><div class="big">$29,328 – $586,550</div><div class="cap">Rango de multa solo para quien esté obligado y ya esté en su plazo: 250 a 5,000 UMA (art. 994, fr. IV Bis, LFT), con UMA 2026 de $117.31.</div></div>
-      <div class="stat"><div class="big">Desde $1,990</div><div class="cap">Paquetes propuestos con precio neto de referencia: equipo o app, instalación, migración y capacitación incluidos según el paquete. Cotización cerrada tras el diagnóstico.</div></div>
       <div class="stat"><div class="big">Más de 13 millones</div><div class="cap">Trabajadores que la STPS estima se beneficiarán con la reforma — estimación oficial citada en las Fuentes al final, no una cifra del decreto.</div></div>
     </div>
     <p class="muted" style="font-size:.88rem">Información actualizada y verificada el 16 de diciembre de 2026 con fuentes oficiales citadas al final. En toda la página: <span class="tag tag-hecho">Hecho verificado</span> <span class="tag tag-pend">No es ley</span></p>
@@ -369,163 +347,29 @@
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h3>Lo que incluye el cumplimiento completo — uses la opción que uses</h3>
-      <ul class="check">
-        <li><strong>Diagnóstico previo ($990, ver sección 6):</strong> revisamos tus jornadas reales, cómo registras hoy y dónde está tu riesgo. Ahí se define qué tipo de registro te conviene — esa recomendación no va en una página pública, va con tu caso. El diagnóstico no es gratuito; se descuenta íntegro si contratas un paquete en 15 días.</li>
-        <li><strong>Instalación y configuración en sitio</strong> en el Valle de Toluca: equipo o app listos, turnos configurados con el tope vigente (46 h en 2027) y pruebas de checada con tu personal.</li>
-        <li><strong>Migración desde libreta o Excel:</strong> pasamos tu padrón actual al sistema y conciliamos la primera quincena para que nada se pierda en el cambio.</li>
-        <li><strong>Capacitación:</strong> tu encargado aprende a corregir omisiones, autorizar horas extra y sacar el reporte y el expediente para cuando la autoridad lo pida.</li>
-        <li><strong>Póliza mensual opcional:</strong> soporte, reporte mensual de asistencia y horas extra, respaldo y el reajuste del tope cada 1 de enero (46 → 44 → 42 → 40 h), para que no tengas que acordarte tú.</li>
-      </ul>
-      <p class="muted" style="font-size:.92rem;margin-top:10px"><strong>Lo que no hacemos:</strong> no redactamos contratos, no representamos ante la STPS ni en juicios y no ofrecemos ninguna “certificación STPS”, porque no existe. Para contratos y temas legales te recomendamos revisarlos con tu contador o abogado.</p>
-    </div>
   </section>
 
-  <!-- 6. PRECIOS -->
-  <section id="precios">
-    <h2>6. Paquetes y precios <span class="tag tag-hecho">Precios netos</span></h2>
-    <p class="sec-intro">Precios netos propuestos: el precio final que pagas por el paquete contratado, sin cargos adicionales dentro de su alcance. Todos los paquetes incluyen instalación en sitio en el Valle de Toluca, configuración con el tope de 46 h de 2027, migración desde libreta o Excel y capacitación. La diferencia entre paquetes es el tipo de registro — y cuál te conviene se confirma en el diagnóstico. <strong>El diagnóstico no es gratuito:</strong> cuesta $990 (1–15 empleados) y se descuenta íntegro si contratas un paquete en 15 días. La cotización cerrada de tu caso se entrega por escrito tras el diagnóstico.</p>
-
-    <div class="grid3">
-      <div class="pkg featured">
-        <span class="tag tag-prop">Punto fijo · Huella</span>
-        <h3 style="margin-top:10px">Paquete Esencial — Huella</h3>
-        <div class="price">$4,990</div><div class="per">MXN precio neto · Anticipo $2,495 · Urgencia $7,485</div>
-        <ul>
-          <li>Reloj biométrico de huella + instalación y configuración en sitio</li>
-          <li>1 equipo, 1 sucursal, hasta 15 empleados</li>
-          <li>Turnos con tope 46 h 2027 y alta de huellas de tu personal</li>
-          <li>Migración desde libreta/Excel + capacitación de 1 h</li>
-          <li>Reporte de entrega y respaldo inicial</li>
-        </ul>
-      </div>
-      <div class="pkg">
-        <span class="tag tag-prop">Sin contacto</span>
-        <h3 style="margin-top:10px">Paquete Facial</h3>
-        <div class="price">$6,990</div><div class="per">MXN precio neto · Anticipo $3,495 · Urgencia $10,485</div>
-        <ul>
-          <li>Reloj facial (rostro, con huella y tarjeta como respaldo)</li>
-          <li>Todo lo del Esencial, con alta de rostros</li>
-          <li>Pensado para clínicas, escuelas y manejo de alimentos</li>
-          <li>Primer mes de póliza gratis al contratar este paquete</li>
-        </ul>
-      </div>
-      <div class="pkg">
-        <span class="tag tag-prop">Sin hardware</span>
-        <h3 style="margin-top:10px">Paquete Solo App</h3>
-        <div class="price">$1,990</div><div class="per">MXN precio neto · Anticipo $995 · Urgencia $2,985</div>
-        <ul>
-          <li>Configuración de app de asistencia y kiosko en tablet o PC</li>
-          <li>Checada móvil para personal en campo o segunda sucursal</li>
-          <li>La suscripción del software, si aplica, se paga aparte al proveedor: desde $0 a $336/mes según el plan que necesites</li>
-          <li>Turnos, migración y capacitación incluidos</li>
-        </ul>
-      </div>
-    </div>
-    <p class="muted" style="font-size:.92rem;margin-top:12px"><strong>Qué incluye cada paquete:</strong> equipo según el paquete (o configuración de app), instalación en sitio, software de registro, turnos con tope 46 h, migración de tu padrón, capacitación de 1 h al encargado más arranque con el personal, reporte de entrega, respaldo inicial, plantilla de aviso de privacidad y formato de acuerdo de registro electrónico para revisión de tu contador o abogado, y garantía del equipo de 1 año del fabricante. <strong>Adicionales aparte:</strong> segundo equipo o sucursal (10% de descuento en el segundo), cableado mayor a 10 m, tablet para kiosko, respaldo de energía y reconfiguración anual suelta $499 (incluida si tienes póliza).</p>
-
-    <div class="tbl-wrap">
-    <table class="tbl">
-      <caption>Servicios sueltos (precio único, 50% de anticipo)</caption>
-      <thead><tr><th>Servicio</th><th class="num">Precio</th><th class="num">Urgencia +50%</th></tr></thead>
-      <tbody>
-        <tr><td>Diagnóstico / auditoría exprés (1–15 empleados) — se descuenta íntegro si contratas un paquete en 15 días</td><td class="num">$990</td><td class="num">$1,485</td></tr>
-        <tr><td>Diagnóstico (16–50 empleados) — incluye revisión por puesto y turno</td><td class="num">$1,490</td><td class="num">$2,235</td></tr>
-        <tr><td>Instalación y configuración sola (ya tienes el equipo; 1 equipo, 1 sucursal)</td><td class="num">$1,490</td><td class="num">$2,235</td></tr>
-        <tr><td>Migración desde libreta / Excel (suelta)</td><td class="num">$990 – $1,490</td><td class="num">$1,485 / $2,235</td></tr>
-        <tr><td>Configuración de software / app sin hardware</td><td class="num">$990</td><td class="num">$1,485</td></tr>
-        <tr><td>Capacitación suelta (1 sesión, 1 h, en sitio o remota)</td><td class="num">$499</td><td class="num">$749</td></tr>
-        <tr><td>Visita de soporte / revisión en sitio (suelta, sin póliza, 1 h)</td><td class="num">$499</td><td class="num">$749</td></tr>
-      </tbody>
-    </table>
-    </div>
-
-    <div class="tbl-wrap">
-    <table class="tbl">
-      <caption>Póliza mensual de asistencia — tres niveles, según el tamaño de tu negocio</caption>
-      <thead><tr><th>Póliza</th><th class="num">Precio/mes</th><th>Alcance</th></tr></thead>
-      <tbody>
-        <tr><td class="hl">Básica</td><td class="num">$790</td><td>Hasta 10 empleados, 1 sucursal. Soporte remoto por WhatsApp en horario hábil, reporte mensual de asistencia y horas extra, altas y bajas, respaldo mensual y reconfiguración del tope cada enero.</td></tr>
-        <tr><td class="hl">Plus</td><td class="num">$1,490</td><td>Hasta 25 empleados, 1–2 sucursales. Básica + revisión quincenal de incidencias, correcciones de omisiones, visita preventiva trimestral y apoyo para preparar tu expediente ante un requerimiento de la STPS.</td></tr>
-        <tr><td class="hl">Pro</td><td class="num">$2,490</td><td>Hasta 50 empleados, multisucursal. Plus + reporte quincenal, visita preventiva mensual, capacitación de refuerzo semestral, respuesta prioritaria el mismo día hábil y conciliación asistencia vs. nómina.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="muted" style="font-size:.92rem">Sin plazo forzoso; cancelación con 30 días. La suscripción de software de terceros, cuando aplica, no está incluida. Equipo de reposición y visitas por daño o mal uso se cotizan aparte, con 10% de descuento si tienes póliza.</p>
-
-    <!-- CALCULADORA -->
-    <div class="calc" id="calc">
-      <h3>Calculadora — cuánto te costaría el primer año</h3>
-      <div class="row">
-        <div>
-          <label for="cPkg">Paquete (pago único)</label>
-          <select id="cPkg">
-            <option value="4990">Esencial — Reloj biométrico de huella — $4,990</option>
-            <option value="6990">Facial — Reloj facial — $6,990</option>
-            <option value="1990">Solo App — $1,990</option>
-            <option value="1490">Solo instalación (ya tienes equipo) — $1,490</option>
-            <option value="0">Sin paquete (solo póliza)</option>
-          </select>
-        </div>
-        <div>
-          <label for="cPol">Póliza mensual</label>
-          <select id="cPol">
-            <option value="790">Básica — $790/mes</option>
-            <option value="1490">Plus — $1,490/mes</option>
-            <option value="2490">Pro — $2,490/mes</option>
-            <option value="0">Sin póliza</option>
-          </select>
-        </div>
-        <div>
-          <label for="cDiag">Diagnóstico previo</label>
-          <select id="cDiag">
-            <option value="0">No / ya incluido en el cierre</option>
-            <option value="990">Exprés 1–15 empleados — $990</option>
-            <option value="1490">16–50 empleados — $1,490</option>
-          </select>
-        </div>
-      </div>
-      <div class="checkline">
-        <input type="checkbox" id="cUrg"><label for="cUrg">Urgencia (+50% sobre paquete y diagnóstico: entrega en menos de 72 h o diciembre con agenda saturada)</label>
-      </div>
-      <div class="calc-out">
-        <div class="cell"><div class="v" id="oAnticipo">$0</div><div class="k">Anticipo hoy (50% del pago único)</div></div>
-        <div class="cell"><div class="v" id="oUnico">$0</div><div class="k">Pago único total (paquete + diagnóstico)</div></div>
-        <div class="cell"><div class="v" id="oAnio">$0</div><div class="k">Costo total del año 1 (único + 12 meses de póliza)</div></div>
-        <div class="cell"><div class="v" id="oVs">$29,328 – $586,550</div><div class="k">Multa solo para obligados ya en su plazo — referencia</div></div>
-      </div>
-      <p class="note">Precios en MXN, precios netos propuestos: el precio final que pagas por lo contratado, sin cargos adicionales dentro de su alcance. La suscripción de software de terceros, si aplica, se paga aparte al proveedor. El diagnóstico se descuenta íntegro si contratas un paquete en 15 días. Ejemplo: una clínica de 12 empleados con Esencial + Básica paga $4,990 + ($790 × 12) = $14,470 el primer año. <strong>Comparación solo referencial:</strong> la multa, solo para un obligado ya en su plazo y si la autoridad la impone, va de $29,328 a $586,550 según la gravedad y las circunstancias de cada caso (art. 992) y no es automática — por eso el costo de cumplir no debe leerse como un “ahorro seguro” frente a la multa mínima.</p>
-    </div>
-
-    <div class="alert-strip" style="margin-top:16px">
-      <strong>Nota sobre precios:</strong> todos los precios de esta sección son <strong>precios netos</strong> — el precio final que pagas, sin cargos adicionales. <strong>Equipos y precios sujetos a disponibilidad de proveedores y tipo de cambio.</strong>
-    </div>
-  </section>
-
-  <!-- SIGUIENTE PASO -->
-  <section id="siguiente-paso">
-    <h2>7. El siguiente paso: un diagnóstico con tu caso</h2>
-    <p class="sec-intro">Esta guía te dice qué pide la ley y cuánto cuestan los paquetes. Lo que no puede decirte — porque depende de tu negocio — es qué tipo de registro te conviene, si tu turno actual rebasa el tope de 46 h y cuánto tiempo extra estás pagando hoy sin darte cuenta. Eso se ve en el diagnóstico.</p>
+  <!-- CIERRE -->
+  <section id="diagnostico">
+    <h2>6. Diagnóstico de horarios o equipo existente</h2>
+    <p class="sec-intro">Esta guía es informativa. Lo que depende de cada negocio es si su turno actual rebasa el tope de 46 horas, cómo se clasifican sus horas extra y si el equipo que ya tiene puede ajustarse. Si tu negocio está exceptuado o su plazo todavía no llega, hoy no tienes que comprar un registro electrónico por obligación.</p>
     <div class="grid2">
       <div class="card">
-        <h3>Qué revisamos en el diagnóstico</h3>
+        <h3>Qué se puede revisar</h3>
         <ul class="check">
           <li>Tus jornadas reales por puesto frente al tope de 46 h de 2027.</li>
           <li>Cómo registras hoy la asistencia y qué tan defendible es ese registro.</li>
           <li>Tus horas extra actuales y cómo se clasificarían con la nueva ley.</li>
-          <li>Qué opción te conviene — huella, facial o app — y por qué, con costo cerrado.</li>
+          <li>Si tu equipo o sistema actual puede reconfigurarse, o qué opción convendría cuando te corresponda.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Qué te llevas</h3>
+        <h3>Contacto</h3>
         <ul class="plain">
-          <li>Un semáforo de riesgo claro: dónde estás parado hoy.</li>
+          <li>Un resumen claro de dónde está parado tu negocio.</li>
           <li>Un plan de acción con fechas, para ajustar la jornada de 46 horas y, si te corresponde, preparar el registro en tu plazo.</li>
-          <li>La cotización cerrada de tu paquete, con precio neto y anticipo.</li>
-          <li>Si contratas tu paquete en 15 días, el diagnóstico se te descuenta íntegro.</li>
         </ul>
-        <p class="muted" style="font-size:.92rem">Diagnóstico exprés (1–15 empleados): $990 precio neto. Agenda tu diagnóstico por WhatsApp desde el sitio de TechNexus o en tu visita de póliza.</p>
+        <p class="muted" style="font-size:.92rem">TechNexus — WhatsApp 722 546 8979. No redactamos contratos ni representamos ante la STPS o en juicios; los formatos y temas legales deben revisarlos tu contador o abogado.</p>
       </div>
     </div>
   </section>
@@ -547,7 +391,6 @@
   </section>
 
   <footer>
-    <p style="font-size:.95rem;color:var(--ink)"><strong>Equipos y precios sujetos a disponibilidad de proveedores y tipo de cambio.</strong> Todos los precios mostrados en esta página son precios netos: el precio final que paga el cliente, sin cargos adicionales.</p>
     Guía de TechNexus actualizada el 16 de diciembre de 2026 a partir de las fuentes oficiales citadas arriba. Este material es información general y no es asesoría legal: los formatos de acuerdo y contratos deben revisarlos el contador o abogado de cada cliente.
     <p style="margin-top:10px">© TechNexus — Celedonio Hernández Sánchez — WhatsApp 722 546 8979 · <a href="https://www.facebook.com/technexusmx" target="_blank" rel="noopener">@technexusmx</a> — Desarrollo: TechNexus</p>
   </footer>
@@ -567,23 +410,6 @@
   }
   tick();
 
-  // Calculadora de cotización (estado solo en memoria, durante la sesión)
-  var fmt = function(n){ return '$' + n.toLocaleString('es-MX'); };
-  var pkg = document.getElementById('cPkg'), pol = document.getElementById('cPol'),
-      diag = document.getElementById('cDiag'), urg = document.getElementById('cUrg');
-  function calc(){
-    var unico = parseInt(pkg.value,10) + parseInt(diag.value,10);
-    if (urg.checked) unico = Math.round(unico * 1.5);
-    var anio = unico + parseInt(pol.value,10) * 12;
-    document.getElementById('oAnticipo').textContent = fmt(Math.round(unico / 2));
-    document.getElementById('oUnico').textContent = fmt(unico);
-    document.getElementById('oAnio').textContent = fmt(anio);
-    // La multa se muestra solo como rango legal de referencia ($29,328–$586,550):
-    // no se calcula como ahorro, porque su imposición y monto no son automáticos.
-    document.getElementById('oVs').textContent = '$29,328 – $586,550';
-  }
-  [pkg, pol, diag, urg].forEach(function(c){ c.addEventListener('change', calc); });
-  calc();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4545d305f6b34000a13ad4eea5e6dc48"}'></script><!-- End Cloudflare Web Analytics -->
